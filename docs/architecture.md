@@ -136,7 +136,7 @@ The AI key does not pin provider-side model behavior forever; the same model ID 
 
 **Costs and limits.** Factual fallback has less semantic interpretation. Reference validation confirms existence and pairing, not whether a sentence is true, whether a feature works or whether a change is complete. Sampling/truncation can omit reversals or later deletions. A synchronous request still causes waiting, and no background queue is implemented.
 
-Generation can transmit commit messages, paths, diff fragments and scope fields. `app.py` attaches selected author IDs through `payload.scope`; the existing author-disclosure wording needs field-level verification and possible correction. Consent is not anonymization or automatic secret removal. Report this gap honestly rather than describing local-first operation as a guarantee that no data ever leave the device.
+Generation can transmit commit messages, paths, diff fragments and bounded scope fields. In the 29 November v0.4.1 integration, the earlier direct context copy was replaced by an explicit outbound field list: selected author identifiers, local report titles and saved Sprint metadata are excluded, while dates, timezone, modules, filter state and selected-identity count are retained. The interface describes these categories and requires fresh consent when the payload, endpoint or model name changes. Raw repository text can still contain identifying or sensitive information; the tool does not guarantee anonymization or secret removal.
 
 **Verification.** Exercise valid mock responses, malformed JSON, invalid evidence IDs, mismatched references, HTTP failures, timeouts and failure-after-previous-success UI states. Confirm no new successful summary is saved after rejection and factual outputs remain available. Existing evidence includes `test_rejected_ai_output_keeps_factual_report_without_claiming_no_call`, the local HTTP adapter tests and reference/cache tests. Real-model factual evaluation and transmission inspection remain separate tasks.
 
@@ -166,6 +166,8 @@ Evidence references:
 - [UI orchestration and fallback](https://github.com/bahua1220/ChangeGuard/blob/aaa13167feff9485466dc90f5819f405da2efe08/app.py).
 
 Current browser execution, screenshots and their specific failure/rerun records are in the locally generated submission-materials package; this file does not claim they are already in the remote evidence directory linked above.
+
+**29 November integration update.** The v0.4.1 tree combines the v0.4 feature branch with main at `62d4a4f0d8bb9f2b56475b3e76eae1b62fb5a14e`, including ownership-scoped browser-test cleanup, comparison export state binding and bounded AI scope disclosure. Earlier failures and test results above remain historical records. Fresh integrated verification is recorded separately in `docs/verification/final-v0.4.1/`; it does not imply that all architectural rationales have received independent team sign-off.
 
 ## 10 Decision maintenance
 

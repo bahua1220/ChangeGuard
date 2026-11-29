@@ -4,6 +4,7 @@ import plotly.express as px
 import streamlit as st
 
 from repolens.comparison import activity_table, compare_sprints, export_comparison, metric_table
+from repolens.reports import fingerprint
 
 
 def render_comparison(meta, commits, changes, sprints, authors, modules, timezone, repo_key, plot):
@@ -29,6 +30,7 @@ def render_comparison(meta, commits, changes, sprints, authors, modules, timezon
     if selections[0]["id"] == selections[1]["id"]:
         st.info("请选择两个不同的 Sprint。")
         return
+    st.caption(f"当前对比：A：{selections[0]['name']} · B：{selections[1]['name']}")
     result = compare_sprints(meta, commits, changes, *selections, authors, modules)
     st.caption(f"时区：{timezone} · 开发者筛选：{', '.join(authors) or '全部'} · 模块筛选：{', '.join(modules) or '全部'}")
     for warning in result["warnings"]:
@@ -53,5 +55,7 @@ def render_comparison(meta, commits, changes, sprints, authors, modules, timezon
     if not files.empty:
         st.dataframe(activity_table(files), hide_index=True, width="stretch")
     st.download_button("下载 Sprint 对比报告", export_comparison(meta, result, timezone),
+                       key="comparison_export_" + fingerprint({"snapshot": meta["id"], "sprints": selections,
+                                                               "authors": authors, "modules": modules, "timezone": timezone}),
                        file_name=f"changeguard-sprint-comparison-A-{selections[0]['start']}-{selections[0]['end']}-B-{selections[1]['start']}-{selections[1]['end']}.md",
                        mime="text/markdown", width="stretch", on_click="ignore")

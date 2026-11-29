@@ -63,7 +63,7 @@ def factual_report(commits, changes):
     ]}
 
 
-def build_ai_payload(commits, changes):
+def build_ai_payload(commits, changes, context=None):
     ordered = commits.sort_values(["committed_at", "hash"])
     eligible = ordered[ordered["hash"].isin(changes["commit_hash"])]
     if len(eligible) > MAX_AI_COMMITS:
@@ -90,7 +90,7 @@ def build_ai_payload(commits, changes):
                 "method_status": f.method_status if isinstance(f.method_status, str) else "not_collected",
             } for file_index, f in enumerate(picked.itertuples(), start=1)],
         })
-    return {
+    payload = {
         "statistics": metrics(commits, changes),
         "author_identity_policy": "developers counts email-based author identities, not verified distinct people; do not infer headcount or merge names automatically.",
         "module_statistics": module_activity(changes).to_dict("records"),
@@ -99,6 +99,17 @@ def build_ai_payload(commits, changes):
                      "note": "Evidence is sampled across time if more than 40 eligible commits; diffs may be truncated."},
         "commits": evidence,
     }
+    if context is not None:
+        # Only send fields needed to interpret the selected changes. Keep author
+        # identifiers, report titles and saved Sprint metadata in local reports.
+        payload["scope"] = {
+            "start": context["start"], "end": context["end"],
+            "timezone": context["timezone"],
+            "modules": list(context.get("modules", [])),
+            "author_filter_applied": bool(context.get("authors")),
+            "selected_author_identities": len(context.get("authors", [])),
+        }
+    return payload
 
 
 def summary_key(payload, base_url, model):

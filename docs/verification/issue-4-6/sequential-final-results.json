@@ -1,0 +1,211 @@
+[
+  {
+    "name": "sprints-normal-final",
+    "command": [
+      "<PYTHON>",
+      "scripts/smoke_sprints.py",
+      "--url",
+      "http://127.0.0.1:8513"
+    ],
+    "started_utc": "2026-11-29T04:28:16.652278+00:00",
+    "exit_code": 0,
+    "passed": true,
+    "before": [
+      {
+        "id": "300f21db4ff54ef3af1efadfbee69066",
+        "name": "Sprint 1",
+        "start": "2026-11-09",
+        "end": "2026-11-14"
+      },
+      {
+        "id": "adf0dabee86b404e9df9d7e932d7c119",
+        "name": "Team-existing Sprint",
+        "start": "2026-11-09",
+        "end": "2026-11-22"
+      },
+      {
+        "id": "468b9d66ae20404caf9800d0a22eca2f",
+        "name": "Sprint 2",
+        "start": "2026-11-15",
+        "end": "2026-11-22"
+      }
+    ],
+    "after": [
+      {
+        "id": "300f21db4ff54ef3af1efadfbee69066",
+        "name": "Sprint 1",
+        "start": "2026-11-09",
+        "end": "2026-11-14"
+      },
+      {
+        "id": "adf0dabee86b404e9df9d7e932d7c119",
+        "name": "Team-existing Sprint",
+        "start": "2026-11-09",
+        "end": "2026-11-22"
+      },
+      {
+        "id": "468b9d66ae20404caf9800d0a22eca2f",
+        "name": "Sprint 2",
+        "start": "2026-11-15",
+        "end": "2026-11-22"
+      }
+    ]
+  },
+  {
+    "name": "comparison-after-normal-final",
+    "command": [
+      "<PYTHON>",
+      "scripts/smoke_comparison.py",
+      "--url",
+      "http://127.0.0.1:8513"
+    ],
+    "started_utc": "2026-11-29T04:28:41.678185+00:00",
+    "exit_code": 0,
+    "passed": true,
+    "before": [
+      {
+        "id": "300f21db4ff54ef3af1efadfbee69066",
+        "name": "Sprint 1",
+        "start": "2026-11-09",
+        "end": "2026-11-14"
+      },
+      {
+        "id": "adf0dabee86b404e9df9d7e932d7c119",
+        "name": "Team-existing Sprint",
+        "start": "2026-11-09",
+        "end": "2026-11-22"
+      },
+      {
+        "id": "468b9d66ae20404caf9800d0a22eca2f",
+        "name": "Sprint 2",
+        "start": "2026-11-15",
+        "end": "2026-11-22"
+      }
+    ],
+    "after": [
+      {
+        "id": "300f21db4ff54ef3af1efadfbee69066",
+        "name": "Sprint 1",
+        "start": "2026-11-09",
+        "end": "2026-11-14"
+      },
+      {
+        "id": "adf0dabee86b404e9df9d7e932d7c119",
+        "name": "Team-existing Sprint",
+        "start": "2026-11-09",
+        "end": "2026-11-22"
+      },
+      {
+        "id": "468b9d66ae20404caf9800d0a22eca2f",
+        "name": "Sprint 2",
+        "start": "2026-11-15",
+        "end": "2026-11-22"
+      }
+    ]
+  },
+  {
+    "name": "sprints-injected-failure-final",
+    "command": [
+      "<PYTHON>",
+      "scripts/smoke_sprints.py",
+      "--url",
+      "http://127.0.0.1:8513",
+      "--fail-after-create"
+    ],
+    "started_utc": "2026-11-29T04:29:02.021106+00:00",
+    "exit_code": 1,
+    "passed": true,
+    "before": [
+      {
+        "id": "300f21db4ff54ef3af1efadfbee69066",
+        "name": "Sprint 1",
+        "start": "2026-11-09",
+        "end": "2026-11-14"
+      },
+      {
+        "id": "adf0dabee86b404e9df9d7e932d7c119",
+        "name": "Team-existing Sprint",
+        "start": "2026-11-09",
+        "end": "2026-11-22"
+      },
+      {
+        "id": "468b9d66ae20404caf9800d0a22eca2f",
+        "name": "Sprint 2",
+        "start": "2026-11-15",
+        "end": "2026-11-22"
+      }
+    ],
+    "after": [
+      {
+        "id": "300f21db4ff54ef3af1efadfbee69066",
+        "name": "Sprint 1",
+        "start": "2026-11-09",
+        "end": "2026-11-14"
+      },
+      {
+        "id": "adf0dabee86b404e9df9d7e932d7c119",
+        "name": "Team-existing Sprint",
+        "start": "2026-11-09",
+        "end": "2026-11-22"
+      },
+      {
+        "id": "468b9d66ae20404caf9800d0a22eca2f",
+        "name": "Sprint 2",
+        "start": "2026-11-15",
+        "end": "2026-11-22"
+      }
+    ]
+  },
+  {
+    "name": "comparison-after-failure-final",
+    "command": [
+      "<PYTHON>",
+      "scripts/smoke_comparison.py",
+      "--url",
+      "http://127.0.0.1:8513"
+    ],
+    "started_utc": "2026-11-29T04:29:16.693203+00:00",
+    "exit_code": 0,
+    "passed": true,
+    "before": [
+      {
+        "id": "300f21db4ff54ef3af1efadfbee69066",
+        "name": "Sprint 1",
+        "start": "2026-11-09",
+        "end": "2026-11-14"
+      },
+      {
+        "id": "adf0dabee86b404e9df9d7e932d7c119",
+        "name": "Team-existing Sprint",
+        "start": "2026-11-09",
+        "end": "2026-11-22"
+      },
+      {
+        "id": "468b9d66ae20404caf9800d0a22eca2f",
+        "name": "Sprint 2",
+        "start": "2026-11-15",
+        "end": "2026-11-22"
+      }
+    ],
+    "after": [
+      {
+        "id": "300f21db4ff54ef3af1efadfbee69066",
+        "name": "Sprint 1",
+        "start": "2026-11-09",
+        "end": "2026-11-14"
+      },
+      {
+        "id": "adf0dabee86b404e9df9d7e932d7c119",
+        "name": "Team-existing Sprint",
+        "start": "2026-11-09",
+        "end": "2026-11-22"
+      },
+      {
+        "id": "468b9d66ae20404caf9800d0a22eca2f",
+        "name": "Sprint 2",
+        "start": "2026-11-15",
+        "end": "2026-11-22"
+      }
+    ]
+  }
+]

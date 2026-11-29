@@ -1,0 +1,44 @@
+[
+  {
+    "scope": {
+      "start": "2026-11-09",
+      "end": "2026-11-22",
+      "timezone": "Asia/Shanghai",
+      "modules": [],
+      "author_filter_applied": false,
+      "selected_author_identities": 0
+    },
+    "statistics": {
+      "commits": 18,
+      "developers": 3,
+      "files": 14,
+      "added": 62,
+      "deleted": 8,
+      "merges": 0
+    },
+    "canonical_payload_sha256": "4f438bd4a0177858034395282b24e8adedc5d8354887ee3465c20aaacdfc34b0",
+    "scope_has_authors_field": false,
+    "fixture_author_emails_present": false
+  },
+  {
+    "scope": {
+      "start": "2026-11-09",
+      "end": "2026-11-22",
+      "timezone": "Asia/Shanghai",
+      "modules": [],
+      "author_filter_applied": true,
+      "selected_author_identities": 1
+    },
+    "statistics": {
+      "commits": 7,
+      "developers": 1,
+      "files": 6,
+      "added": 16,
+      "deleted": 5,
+      "merges": 0
+    },
+    "canonical_payload_sha256": "d4d50e8d30f7e9251a0e89e510218fdbb49e46f0b8056661c1bf27353f09b599",
+    "scope_has_authors_field": false,
+    "fixture_author_emails_present": false
+  }
+]

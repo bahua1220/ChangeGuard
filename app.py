@@ -396,12 +396,12 @@ with reports:
         context["coverage_warnings"] = coverage_note(meta, commits, start, end)
         st.caption(f"当前 Sprint：{active_sprint['name']} · {active_sprint['start']} 至 {active_sprint['end']} · 报告使用当前分支及作者/模块筛选。")
     scope_key = fingerprint({"run": meta["id"], "context": context, "hashes": selected_commits["hash"].tolist()})
-    payload = build_ai_payload(selected_commits, selected_changes)
-    payload["scope"] = context
+    payload = build_ai_payload(selected_commits, selected_changes, context)
     ai_key = summary_key(payload, base_url, model)
     existing_ai = load_summary(ai_key)
-    st.caption(f"AI 输入预览：{len(selected_commits)} 条选中提交，提供 {len(payload['commits'])} 条提交的代码依据；最多每条 8 个文件，diff 按预算截断。作者姓名与 email 不作为独立字段发送。")
-    consent = st.checkbox("我同意将当前范围的提交说明、路径和部分 diff 发送至配置的模型接口", key="consent")
+    st.caption(f"AI 输入预览：{len(selected_commits)} 条选中提交，提供 {len(payload['commits'])} 条提交的代码依据；最多每条 8 个文件，diff 按预算截断。")
+    st.caption("发送内容包括统计、日期/时区/模块范围、作者筛选是否启用及所选标识数、提交说明、路径、增删行数、方法信息和部分 diff。结构化作者姓名、邮箱及作者筛选标识不发送；原始文本仍可能包含身份或敏感信息，请先检查下方数据预览。")
+    consent = st.checkbox("我已检查发送数据，同意将上述统计、范围信息和代码依据发送至配置的模型接口", key="consent_" + ai_key)
     use_cache = st.checkbox("复用相同输入的 AI 摘要缓存", value=True)
     if st.button("生成 AI 摘要", type="primary", disabled=not consent or not model.strip() or not payload["commits"]):
         st.session_state.pop("ai_error_for_" + scope_key, None)

@@ -1,0 +1,14 @@
+{
+  "verified_utc": "2026-11-29T07:21:30.251572+00:00",
+  "platform": "Windows 11",
+  "python": "3.12.7",
+  "streamlit": "1.67.0",
+  "browser": "installed Edge via Playwright",
+  "loopback_proxy_bypass": true,
+  "paid_model_calls": 0,
+  "test_data": "synthetic Git repositories and local HTTP fixture",
+  "source_parents": [
+    "42f62c70f262d626c09cd15fd12b7479e80f504a",
+    "62d4a4f0d8bb9f2b56475b3e76eae1b62fb5a14e"
+  ]
+}

@@ -1,6 +1,6 @@
 ChangeGuard 组内试用说明
-版本：0.4.0-mvp.20261128
-Sprint 对比已合并到团队仓库；本版本新加的潜在遗漏修改检查目前在本地完成、待提交。
+版本：0.4.1-mvp.20261129
+本版本整合 Sprint 对比、潜在遗漏修改检查，以及 Sprint 验收清理和 AI 发送字段披露修复。
 
 一、获取团队代码
 团队仓库：https://github.com/bahua1220/ChangeGuard
