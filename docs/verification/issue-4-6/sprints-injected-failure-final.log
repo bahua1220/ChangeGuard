@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<CHECKOUT>\scripts\smoke_sprints.py", line 106, in <module>
+    main()
+  File "<CHECKOUT>\scripts\smoke_sprints.py", line 75, in main
+    raise RuntimeError("Injected failure after creating temporary Sprint")
+RuntimeError: Injected failure after creating temporary Sprint

@@ -127,7 +127,7 @@ Changed methods 通过 PyDriller 的方法解析与 diff 增删行交集获得�
 
 也可以复制 `.env.example` 为 `.env`，填写对应环境变量后重启。`.env` 已被 Git 忽略。项目不会读取或复用 Codex 登录凭据。
 
-在报告页面，确认发送范围并勾选同意后，点击「生成 AI 摘要」。只有这个动作会调用模型。报告输入包含统计、提交说明、文件路径、增删行数及部分 diff；独立作者姓名和 email 字段不发送，但原始 message 或代码中仍可能包含这些内容。
+在报告页面，检查发送数据并勾选同意后，点击「生成 AI 摘要」。只有这个动作会调用模型。输入包含统计、日期/时区/模块范围、作者筛选是否启用及所选标识数、提交说明、文件路径、增删行数、方法信息和部分 diff。结构化作者姓名、邮箱及作者筛选标识不发送，包括嵌套的 scope 字段；本地报告仍保留作者筛选依据。原始提交说明、路径、方法信息或 diff 中仍可能包含身份或敏感内容，工具不保证文本已匿名化，请先检查数据预览。输入范围、接口地址或模型名称变化后需重新勾选发送确认。
 
 接口需要支持 `POST /chat/completions` 和 `response_format: {"type":"json_object"}`。本机服务允许 HTTP；其他地址要求 HTTPS。密钥仅在当前进程/会话使用，不写入 SQLite。模型错误不会影响图表及统计报告。
 
@@ -193,8 +193,12 @@ uv pip install --python .venv/Scripts/python.exe -r requirements-dev.txt
 
 ```powershell
 .venv/Scripts/python.exe scripts/smoke_browser.py --channel msedge
-.venv/Scripts/python.exe scripts/smoke_sprints.py
+.venv/Scripts/python.exe scripts/smoke_sprints.py --channel msedge
+.venv/Scripts/python.exe scripts/smoke_comparison.py --channel msedge
+.venv/Scripts/python.exe scripts/smoke_ai_disclosure.py --channel msedge
 ```
+
+Sprint 测试与对比测试应在同一独立验收目录启动的应用上连续执行，不要连接正在使用的团队数据。Sprint 测试默认清理本目录 `data/repolens.sqlite3` 中本次创建的唯一临时名称；成功或异常退出都会检查清理，不删除其他 Sprint。`--db-path` 必须与该本地服务器使用的存储一致。可在独立验收目录运行 `scripts/smoke_sprints.py --fail-after-create`，预期非零退出，再运行对比测试，验证失败路径也无残留。AI 披露验收使用合成数据和本机 mock HTTP 服务，并检查未同意时不发送、筛选前后请求字段和范围变化后的重新确认。
 
 该命令使用已安装的 Edge；也可以使用 `--channel chrome`。检查演示数据、页面、筛选、diff 与报告下载。浏览器截图与下载文件保存在 `work/browser/`，不会修改被分析的实际项目。
 
