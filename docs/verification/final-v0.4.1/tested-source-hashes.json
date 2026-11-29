@@ -1,0 +1,23 @@
+{
+  "version": "0.4.1-mvp.20261129",
+  "sha256": {
+    "app.py": "d975dc1cff076274ac052b48f489e95e94060c25957dc99ae02a5251055ec66a",
+    "repolens/__init__.py": "32076abafc6dc808843e0b6a5e9927abbc8d3f98c023e0ae0542419cc882b682",
+    "repolens/analytics.py": "ab5a5f66f2ed9240792e93109752d444c6e22ca42ac4dd4e8d9e2720525f5824",
+    "repolens/comparison.py": "8ce3a20f56a1017643e51381428f2217179e14bde96f9aeb61ed45bfd66242d5",
+    "repolens/comparison_ui.py": "e8aa98f14d4017d5347ec1630ee966c90aebc4139c0210ce8ad4d7e1e225be0d",
+    "repolens/completeness.py": "875cf9a146a9a9d0b3e2b4fe19d43dc5aad5117cd018834650f4f8073414f85b",
+    "repolens/completeness_demo.py": "8714d2de84d5b00092502570af5569a3834129bc3eb1c4b5178f7267923e51b9",
+    "repolens/completeness_eval.py": "18f19982295e62b9dd3d6b7460799d6338f62a11eac6aefa02f58876bee78da2",
+    "repolens/completeness_ui.py": "0fb8e979609b31eee94d03fec8aeb33400ec343017e30f3f70880ff25223a27b",
+    "repolens/demo.py": "0870eabd15115eded35728af460fa13bff4003f9fd487061488935687c47ccf0",
+    "repolens/methods.py": "6378bf433c95ab4764a5a0b540e34f78331033f85d525519c3d28f96bf3e8aa5",
+    "repolens/mining.py": "bcf615addc58cd85da8733424f29bcdf91136ee3830c492fef4bc8529e3676f5",
+    "repolens/network.py": "6a14e79aac5ccc810e3cb1977f78a52c94bc6636ee416c005f8d5e2fd240b925",
+    "repolens/remote.py": "b16b45c73b130e10367d4fd3074be269a606d5aacf3e2ae8df4d472110f1e061",
+    "repolens/reports.py": "e4751add0b223650e773d401bf60f024c9a648cc9a87c137af1c4a498460d04a",
+    "repolens/sprints.py": "8f8a8ec67a7b241c8c09de11ebdab10fdc4b9bc6e7e589545b3649cb08b3c724",
+    "repolens/storage.py": "4b322d3d963b24da56804807e3cff2fff04832b5423680315e8a9f8607198a3d",
+    "VERSION": "e46e50b46c0d5e72d356288e04b41aa2a40dae630944055af6782e185986222c"
+  }
+}

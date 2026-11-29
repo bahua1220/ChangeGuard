@@ -1,0 +1,30 @@
+[
+  {
+    "author_filter": false,
+    "request_count": 1,
+    "scope": {
+      "start": "2026-11-09",
+      "end": "2026-11-22",
+      "timezone": "Asia/Shanghai",
+      "modules": [],
+      "author_filter_applied": false,
+      "selected_author_identities": 0
+    },
+    "consent_gate": "passed",
+    "changed_scope_requires_consent": "passed"
+  },
+  {
+    "author_filter": true,
+    "request_count": 1,
+    "scope": {
+      "start": "2026-11-09",
+      "end": "2026-11-22",
+      "timezone": "Asia/Shanghai",
+      "modules": [],
+      "author_filter_applied": true,
+      "selected_author_identities": 1
+    },
+    "consent_gate": "passed",
+    "changed_scope_requires_consent": "passed"
+  }
+]

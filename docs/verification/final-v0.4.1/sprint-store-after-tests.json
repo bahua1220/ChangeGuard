@@ -1,0 +1,14 @@
+[
+  {
+    "repository": "demo",
+    "name": "Sprint 1",
+    "start": "2026-11-09",
+    "end": "2026-11-14"
+  },
+  {
+    "repository": "demo",
+    "name": "Sprint 2",
+    "start": "2026-11-15",
+    "end": "2026-11-22"
+  }
+]
