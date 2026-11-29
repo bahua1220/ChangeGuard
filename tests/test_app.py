@@ -24,8 +24,8 @@ def test_rejected_ai_output_keeps_factual_report_without_claiming_no_call(monkey
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=30)
     app.session_state["snapshot"] = snapshot
     app.run()
-    next(widget for widget in app.text_input if widget.label == "模型名称").set_value("fixture-model")
-    next(widget for widget in app.checkbox if widget.label.startswith("我同意将")).check()
+    next(widget for widget in app.text_input if widget.label == "模型名称").set_value("fixture-model").run()
+    next(widget for widget in app.checkbox if widget.label.startswith("我已检查发送数据")).check()
     next(widget for widget in app.checkbox if widget.label == "复用相同输入的 AI 摘要缓存").uncheck()
     app.run()
     next(widget for widget in app.button if widget.label == "生成 AI 摘要").click().run()

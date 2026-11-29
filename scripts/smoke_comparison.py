@@ -9,12 +9,13 @@ from playwright.sync_api import expect, sync_playwright
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default="http://127.0.0.1:8501")
+    parser.add_argument("--channel", default="msedge")
     args = parser.parse_args()
     output = Path(__file__).resolve().parents[1] / "work/browser"
     output.mkdir(parents=True, exist_ok=True)
     expect.set_options(timeout=30000)
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="msedge", headless=True)
+        browser = p.chromium.launch(channel=args.channel, headless=True)
         page = browser.new_page(viewport={"width": 1500, "height": 1100})
         page.goto(args.url)
         page.get_by_role("button", name="载入演示仓库", exact=True).click(timeout=60000)
@@ -23,6 +24,8 @@ def main():
         panel = page.get_by_role("tabpanel", name="Sprint 对比")
         a = panel.get_by_role("combobox", name="对比 Sprint A", exact=True)
         b = panel.get_by_role("combobox", name="对比 Sprint B", exact=True)
+
+        expected_selections = {"A": None, "B": None}
 
         def choose(widget, name):
             page.get_by_test_id("stMain").evaluate("el => el.scrollTo({top:0, behavior:'instant'})")
@@ -38,6 +41,10 @@ def main():
                 raise
             expect(widget).to_have_value(name)
             expect(page.get_by_test_id("stApp")).to_have_attribute("data-test-script-state", "notRunning")
+            expected_selections["A" if widget is a else "B"] = name
+            selected_a, selected_b = expected_selections.values()
+            if selected_a and selected_b and selected_a != selected_b:
+                expect(panel.get_by_text(f"当前对比：A：{selected_a} · B：{selected_b}", exact=True)).to_be_visible()
 
         # Existing local data may contain additional user-created Sprint ranges.
         choose(a, "Sprint 1")
@@ -46,11 +53,15 @@ def main():
         expect(panel.get_by_test_id("stDataFrame")).to_have_count(3)
         expect(panel.get_by_text("两个 Sprint 时长不同；总量比较请结合平均每日提交数查看。", exact=True)).to_be_visible()
 
+        download_number = 0
+
         def download_report():
+            nonlocal download_number
+            download_number += 1
             with page.expect_download() as event:
                 panel.get_by_role("button", name="下载 Sprint 对比报告", exact=True).click()
             download = event.value
-            path = output / download.suggested_filename
+            path = output / (f"comparison-{download_number}-{expected_selections['A']}-{expected_selections['B']}-" + download.suggested_filename)
             download.save_as(path)
             return path.read_text(encoding="utf-8")
 
